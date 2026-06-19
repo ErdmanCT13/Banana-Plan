@@ -1,0 +1,35 @@
+{
+  "gemini": {
+    "api_key": "paste-your-gemini-api-key-here",
+    "model": "gemini-2.0-flash-preview-image-generation",
+    "temperature": 0.2
+  },
+  "paths": {
+    "output_dir": "outputs",
+    "target_image": ""
+  },
+  "masks": {
+    "walls": {
+      "enabled": true,
+      "exemplars_dir": "exemplars",
+      "prompt": "Given these exemplars, highlight all of the walls in this image. Be careful to only highlight the walls. Avoid accidentally highlighting windows, doors, or anything that isn't a wall. Use a solid orange fill for walls and leave everything else unchanged.",
+      "extraction_mode": "binary"
+    },
+    "rooms": {
+      "enabled": true,
+      "exemplars_dir": "exemplars/structural/rooms",
+      "prompt": "Given these exemplars, highlight all enclosed room interiors in this image. Highlight the usable room areas and avoid walls, doors, windows, labels, or exterior space. Fill each separate room with a distinct solid color, ensure adjacent rooms use different colors, and avoid gradients, patterns, or transparency.",
+      "extraction_mode": "color_instances"
+    }
+  },
+  "masking": {
+    "saturation_threshold": 40,
+    "value_threshold": 100,
+    "chroma_threshold": 25,
+    "min_component_area": 100,
+    "morph_kernel_size": 5,
+    "color_cluster_distance": 14.0,
+    "color_island_area": 24,
+    "color_island_kernel_size": 3
+  }
+}
